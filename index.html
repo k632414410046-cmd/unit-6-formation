@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Formation Mastery - Ms Ngoc Hai FTU</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --purple: #8854C0;
+            --yellow: #FDCB6E;
+            --mint: #00C9A7;
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --dark: #2D3436;
+            --white: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, var(--purple), var(--mint), var(--yellow), #E84393);
+            background-size: 400% 400%;
+            animation: loangMauNenChuyenDong 12s ease infinite;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        @keyframes loangMauNenChuyenDong {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Lớp họa tiết ngôi sao, bông hoa, trái cây, mèo con lơ lửng trên nền loang độc lập */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.18;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'><circle cx='20' cy='20' r='5' fill='%23FFF'/><path d='M50 15 L55 25 L45 25 Z' fill='%23FFF'/><text x='70' y='30' font-size='12'>🐱</text><text x='15' y='75' font-size='12'>🍓</text><text x='80' y='80' font-size='12'>⭐</text><path d='M35 45 Q 40 40, 45 45 T 55 45' fill='none' stroke='%23FFF' stroke-width='2'/><text x='45' y='20' font-size='12'>☁️</text></svg>");
+        }
+
+        .header-panel {
+            text-align: center;
+            margin: 25px 0 10px 0;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.25);
+            padding: 8px 30px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-panel h2 {
+            margin: 0;
+            font-size: 15px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 900;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .main-container {
+            width: 92%;
+            max-width: 820px;
+            z-index: 2;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #FFFFFF;
+            font-size: 25px;
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .quiz-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 35px;
+            box-shadow: 0 12px 0 rgba(0,0,0,0.15);
+            border: 4px solid var(--dark);
+            position: relative;
+        }
+
+        .question-number {
+            position: absolute;
+            top: -18px;
+            left: 20px;
+            background: var(--purple);
+            color: white;
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 14px;
+            box-shadow: 0 4px 0 #5b328c;
+            border: 3px solid var(--dark);
+        }
+
+        .vocabulary-box {
+            background: #E0F7FA;
+            border: 3px solid var(--dark);
+            border-radius: 18px;
+            padding: 18px;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 0 var(--dark);
+        }
+
+        .vocabulary-title {
+            font-size: 15px;
+            font-weight: 900;
+            color: #006064;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            border-bottom: 2px dashed #006064;
+            padding-bottom: 4px;
+        }
+
+        .vocabulary-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 6px;
+            font-size: 13.5px;
+            color: #004D40;
+            font-weight: 700;
+        }
+
+        @media(min-width: 600px) {
+            .vocabulary-list {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .question-text {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media(min-width: 600px) {
+            .options-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .option-button {
+            background: #FFFFFF;
+            border: 3px solid var(--dark);
+            border-radius: 18px;
+            padding: 16px 20px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--dark);
+            box-shadow: 0 6px 0 var(--dark);
+            transition: all 0.1s ease;
+            text-align: left;
+            position: relative;
+            top: 0;
+        }
+
+        .option-button:hover:not(.disabled) {
+            transform: scale(1.025);
+            background: #FFF9E6;
+        }
+
+        .option-button:active:not(.disabled) {
+            top: 4px;
+            box-shadow: 0 2px 0 var(--dark);
+        }
+
+        .option-button.correct {
+            background-color: var(--correct) !important;
+            color: white !important;
+            box-shadow: 0 6px 0 #00A352 !important;
+            border-color: var(--dark) !important;
+        }
+
+        .option-button.wrong {
+            background-color: var(--wrong) !important;
+            color: white !important;
+            box-shadow: 0 6px 0 #CC3240 !important;
+            border-color: var(--dark) !important;
+        }
+
+        .option-button.disabled {
+            cursor: not-allowed;
+            opacity: 0.8;
+        }
+
+        .explanation-container {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #FFFDE7;
+            border: 3px solid var(--dark);
+            border-radius: 18px;
+            box-shadow: inset 0 4px 0 rgba(0,0,0,0.05);
+            display: none;
+            animation: expandSlow 0.3s ease-out forwards;
+        }
+
+        @keyframes expandSlow {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exp-title {
+            font-weight: 900;
+            font-size: 15px;
+            color: #D35400;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .exp-step {
+            margin-bottom: 10px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--dark);
+            font-weight: 500;
+        }
+
+        .exp-step strong {
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        .shake-animation {
+            animation: shakeEffect 0.4s ease-in-out;
+        }
+
+        @keyframes shakeEffect {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .submit-bar {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .big-submit-btn {
+            background-color: #FF7675;
+            color: white;
+            border: 4px solid var(--dark);
+            border-radius: 50px;
+            padding: 18px 50px;
+            font-size: 22px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 10px 0 var(--dark);
+            position: relative;
+            top: 0;
+            transition: all 0.1s;
+        }
+
+        .big-submit-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff5e5d;
+        }
+
+        .big-submit-btn:active {
+            top: 6px;
+            box-shadow: 0 4px 0 var(--dark);
+        }
+
+        .custom-popup-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .custom-popup-box {
+            background: #FFFFFF;
+            border: 4px solid var(--dark);
+            border-radius: 28px;
+            padding: 35px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 0 rgba(0,0,0,0.2);
+            animation: popUpAnim 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .popup-score {
+            font-size: 50px;
+            font-weight: 900;
+            color: #8854C0;
+            margin: 15px 0;
+        }
+
+        .popup-comment {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .popup-close-btn {
+            background: var(--mint);
+            color: white;
+            border: 3px solid var(--dark);
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 900;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--dark);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-panel">
+        <h2>Giáo viên tạo: Ms Ngoc Hai FTU</h2>
+    </div>
+
+    <div class="main-container">
+        <h1 class="section-title">🚀 WORD FORMATION B2 ADVANCED CHALLENGE 🎯</h1>
+        <div id="quiz-area-container"></div>
+
+        <div class="submit-bar">
+            <button class="big-submit-btn" onclick="submitExam()">NỘP BÀI XEM ĐIỂM 🎉</button>
+        </div>
+    </div>
+
+    <div class="custom-popup-overlay" id="result-popup">
+        <div class="custom-popup-box">
+            <h2 style="margin-top:0; font-weight:900; color:var(--dark);">BÀI THI HOÀN THÀNH!</h2>
+            <div class="popup-score" id="popup-score-text">0/20</div>
+            <div class="popup-comment" id="popup-comment-text">Lời nhận xét động viên ở đây!</div>
+            <button class="popup-close-btn" onclick="closePopup()">XEM LẠI BÀI GIẢI 📝</button>
+        </div>
+    </div>
+
+    <script>
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            try {
+                if (type === 'correct') {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain); gain.connect(audioContext.destination);
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioContext.currentTime);
+                    osc.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1);
+                    osc.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2);
+                    gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                    osc.start(); osc.stop(audioContext.currentTime + 0.4);
+                } else {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain); gain.connect(audioContext.destination);
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(150, audioContext.currentTime);
+                    osc.frequency.setValueAtTime(120, audioContext.currentTime + 0.15);
+                    osc.frequency.setValueAtTime(90, audioContext.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                    osc.start(); osc.stop(audioContext.currentTime + 0.4);
+                }
+            } catch (e) { console.log("Audio failure"); }
+        }
+
+        const questionsData = [
+            {
+                id: 1,
+                vocab: [
+                    "Software (n) /ˈsɔːft.wer/: Phần mềm máy tính",
+                    "Upgrade (v) /ʌpˈɡreɪd/: Nâng cấp hệ thống",
+                    "Antique (adj) /ænˈtiːk/: Cổ xưa, thuộc về thời cổ"
+                ],
+                q: "The software was so ___________ that the company decided to upgrade to a modern system. (ANTIQUE)",
+                options: [
+                    { text: "antique", correct: true },
+                    { text: "antiquity", correct: false },
+                    { text: "antiquated", correct: false },
+                    { text: "antiques", correct: false }
+                ],
+                explain: {
+                    trans: "Phần mềm này quá cổ xưa đến mức công ty quyết định nâng cấp lên một hệ thống hiện đại.",
+                    opts: [
+                        "A. antique (adj): cổ xưa, mang giá trị cổ vật.",
+                        "B. antiquity (n): thời cổ đại.",
+                        "C. antiquated (adj): lỗi thời, lạc hậu (thường dùng cho tư tưởng, máy móc cũ kỹ).",
+                        "D. antiques (n số nhiều): những món đồ cổ."
+                    ],
+                    why: "Đứng sau trạng từ chỉ mức độ 'so' và động từ nối 'was' bắt buộc phải chọn một tính từ bổ nghĩa cho chủ từ sự vật 'the software'. Gốc từ ANTIQUE có tính từ 'antique' mang nghĩa cổ xưa.",
+                    wrong: "B và D là danh từ nên loại; C mang sắc thái lỗi thời tiêu cực, tuy nhiên theo barem bài tập Destination B2, tính từ phái sinh trực tiếp bổ nghĩa mang sắc thái cổ kính/cũ kỹ của đồ vật vật lý là 'antique'."
+                }
+            },
+            {
+                id: 2,
+                vocab: [
+                    "Manager (n) /ˈmæn.ə.dʒɚ/: Người quản lý, trưởng phòng",
+                    "Position (n) /pəˈzɪʃ.ən/: Vị trí công tác, chức vụ",
+                    "Applicant (n) /ˈæp.lɪ.kənt/: Người nộp đơn xin việc, ứng viên"
+                ],
+                q: "There were over a hundred ___________ for the marketing manager position. (APPLY)",
+                options: [
+                    { text: "applicants", correct: true },
+                    { text: "applications", correct: false },
+                    { text: "appliances", correct: false },
+                    { text: "applicable", correct: false }
+                ],
+                explain: {
+                    trans: "Có hơn một trăm ứng viên nộp đơn cho vị trí trưởng phòng tiếp thị.",
+                    opts: [
+                        "A. applicants (n số nhiều): những người nộp đơn xin việc, ứng viên.",
+                        "B. applications (n số nhiều): những lá đơn, bộ hồ sơ xin việc hoặc ứng dụng máy tính.",
+                        "C. appliances (n số nhiều): thiết bị gia dụng gia đình.",
+                        "D. applicable (adj): có thể áp dụng được."
+                    ],
+                    why: "Đứng sau định lượng từ chỉ số lượng lớn 'over a hundred' (hơn một trăm) cần một danh từ đếm được số nhiều. Ngữ cảnh chỉ ra các đối tượng cạnh tranh cho chức vụ quản lý phải là con người (người nộp đơn), tức 'applicants'.",
+                    wrong: "B sai nghĩa vì hồ sơ ứng tuyển không thể tự đứng cạnh tranh chức vụ; C sai từ loại; D là tính từ."
+                }
+            },
+            {
+                id: 3,
+                vocab: [
+                    "Global market (n phrase): Thị trường toàn cầu",
+                    "Crucial (adj) /ˈkruː.ʃəl/: Cực kỳ quan trọng, quyết định cốt lõi",
+                    "Competitiveness (n) /kəmˈpet.ə.tɪv.nəs/: Năng lực cạnh tranh, tính cạnh tranh"
+                ],
+                q: "In today's global market, maintaining economic ___________ is crucial for any nation. (COMPETE)",
+                options: [
+                    { text: "competition", correct: false },
+                    { text: "competitiveness", correct: true },
+                    { text: "competitor", correct: false },
+                    { text: "competitive", correct: false }
+                ],
+                explain: {
+                    trans: "Trong thị trường toàn cầu ngày nay, duy trì năng lực cạnh tranh kinh tế là điều cực kỳ quan trọng đối với bất kỳ quốc gia nào.",
+                    opts: [
+                        "A. competition (n): cuộc thi, sự cạnh tranh mang tính sự kiện.",
+                        "B. competitiveness (n): năng lực cạnh tranh, sức cạnh tranh (phẩm chất, thuộc tính nội tại).",
+                        "C. competitor (n): đối thủ cạnh tranh.",
+                        "D. competitive (adj): mang tính cạnh tranh."
+                    ],
+                    why: "Đứng sau tính từ bổ nghĩa 'economic' (thuộc về kinh tế) và làm tân ngữ cho hành động duy trì 'maintaining' cần điền một danh từ trừu tượng chỉ phẩm chất, nội lực. Từ khóa quốc gia cần duy trì 'sức cạnh tranh' nội tại chính là 'competitiveness'.",
+                    wrong: "A chỉ cuộc cạnh tranh chung chung; C chỉ một cá nhân/đối thủ cụ thể không phù hợp nghĩa vĩ mô; D sai từ loại."
+                }
+            },
+            {
+                id: 4,
+                vocab: [
+                    "Economic crisis (n phrase): Cuộc khủng hoảng kinh tế",
+                    "Unemployment (n) /ˌʌn.ɪmˈplɔɪ.mənt/: Tình trạng thất nghiệp",
+                    "Rate (n): Tỷ lệ, mức độ"
+                ],
+                q: "Due to the economic crisis, the country's ___________ rate has risen to 8%. (EMPLOY)",
+                options: [
+                    { text: "employment", correct: false },
+                    { text: "unemployment", correct: true },
+                    { text: "employer", correct: false },
+                    { text: "employee", correct: false }
+                ],
+                explain: {
+                    trans: "Do cuộc khủng hoảng kinh tế, tỷ lệ thất nghiệp của đất nước đã tăng lên đến 8%.",
+                    opts: [
+                        "A. employment (n): sự việc làm, sự thuê mướn lao động.",
+                        "B. unemployment (n): tình trạng thất nghiệp (unemployment rate: tỷ lệ thất nghiệp).",
+                        "C. employer (n): chủ doanh nghiệp, người thuê lao động.",
+                        "D. employee (n): người lao động, công nhân được thuê."
+                    ],
+                    why: "Nguyên nhân xuất phát từ 'economic crisis' (khủng hoảng kinh tế) dẫn đến hậu quả tiêu cực cho thị trường lao động. Cụm thuật ngữ chỉ số vĩ mô kinh tế luôn đi với 'rate' là 'unemployment rate' (tỷ lệ thất nghiệp).",
+                    wrong: "Khủng hoảng kinh tế không thể làm tăng tỷ lệ có việc làm (A); C và D là danh từ chỉ người không ghép đôi tạo nghĩa thuật ngữ này."
+                }
+            },
+            {
+                id: 5,
+                vocab: [
+                    "Storyteller (n) /ˈstɔːr.i.tel.ɚ/: Người kể chuyện",
+                    "Fascination (n) /ˌfæs.ənˈeɪ.ʃən/: Sự mê hoặc, sự quyến rũ cuốn hút",
+                    "Endless (adj) /ˈend.ləs/: Vô tận, không bao giờ kết thúc"
+                ],
+                q: "The children listened with ___________ fascination as the storyteller spun his tale. (END)",
+                options: [
+                    { text: "ending", correct: false },
+                    { text: "endless", correct: true },
+                    { text: "ended", correct: false },
+                    { text: "end", correct: false }
+                ],
+                explain: {
+                    trans: "Lũ trẻ đã lắng nghe với một sự say mê vô tận khi người kể chuyện dệt nên câu chuyện của mình.",
+                    opts: [
+                        "A. ending (n/adj): sự kết thúc, phần cuối.",
+                        "B. endless (adj): vô tận, không có điểm dừng, liên miên liên tục.",
+                        "C. ended (v-ed): đã kết thúc.",
+                        "D. end (n): điểm kết thúc."
+                    ],
+                    why: "Vị trí đứng trước danh từ 'fascination' (sự say mê) cần một tính từ bổ nghĩa tính chất cho sự say mê đó. Để mô tả sự tập trung cuốn hút liên tục không dứt của lũ trẻ, tính từ 'endless' là chuẩn xác nhất.",
+                    wrong: "A, C, D không có hình thái từ loại hoặc ngữ nghĩa tương thích làm tính từ bổ trợ cho danh từ cảm xúc trừu tượng này."
+                }
+            },
+            {
+                id: 6,
+                vocab: [
+                    "Journey (n) /ˈdʒɝː.ni/: Chuyến đi, cuộc hành trình",
+                    "Unusual (adj) /ʌnˈjuː.ʒu.əl/: Kỳ lạ, khác thường",
+                    "Uneventful (adj) /ˌʌn.ɪˈvent.fəl/: Bình lặng, yên ổn, không có sự kiện gì đặc biệt"
+                ],
+                q: "We had a very ___________ journey; nothing unusual or exciting happened at all. (EVENT)",
+                options: [
+                    { text: "eventful", correct: false },
+                    { text: "uneventful", correct: true },
+                    { text: "eventual", correct: false },
+                    { text: "events", correct: false }
+                ],
+                explain: {
+                    trans: "Chúng tôi đã có một chuyến đi rất bình lặng; hoàn toàn không có điều gì bất thường hay thú vị xảy ra cả.",
+                    opts: [
+                        "A. eventful (adj): có nhiều sự kiện ly kỳ, sôi động sinh động.",
+                        "B. uneventful (adj): bình lặng, tẻ nhạt, không có biến cố hay sự kiện gì đặc biệt xảy ra.",
+                        "C. eventual (adj): cuối cùng kết cục.",
+                        "D. events (n số nhiều): các sự kiện."
+                    ],
+                    why: "Vế sau làm rõ ngữ cảnh giải thích bản chất chuyến đi: 'nothing unusual or exciting happened at all' (không có gì bất thường hay hào hứng xảy ra cả). Do đó tính từ bổ nghĩa đứng sau trạng từ 'very' phải mang tiền tố phủ định mang nghĩa bình lặng: 'uneventful'.",
+                    wrong: "A ngược nghĩa hoàn toàn; C sai nghĩa học thuật; D sai từ loại."
+                }
+            },
+            {
+                id: 7,
+                vocab: [
+                    "Downpour (n) /ˈdaʊn.pɔːr/: Trận mưa rào xối xả, mưa lớn đột ngột",
+                    "Forecast (n) /ˈfɔːr.kæst/: Bản tin dự báo thời tiết",
+                    "Unexpected (adj) /ˌʌn.ɪkˈspek.tɪd/: Bất ngờ, không lường trước được"
+                ],
+                q: "The sudden downpour was completely ___________, as the forecast had predicted a sunny day. (EXPECT)",
+                options: [
+                    { text: "expected", correct: false },
+                    { text: "unexpected", correct: true },
+                    { text: "expectation", correct: false },
+                    { text: "expectant", correct: false }
+                ],
+                explain: {
+                    trans: "Trận mưa rào đột ngột hoàn toàn là điều bất ngờ ngoài dự kiến, vì bản tin thời tiết trước đó đã dự báo một ngày nắng ráo.",
+                    opts: [
+                        "A. expected (adj): đã được dự báo trước, nằm trong dự tính.",
+                        "B. unexpected (adj): bất ngờ, đột ngột, không lường trước được.",
+                        "C. expectation (n): sự kỳ vọng.",
+                        "D. expectant (adj): đang mong chờ, mang thai."
+                    ],
+                    why: "Căn cứ vào dữ kiện đối lập ở mệnh đề sau liên từ 'as': đài khí tượng đã dự báo trời nắng ráo (*forecast had predicted a sunny day*) nhưng thực tế lại mưa rào đột ngột. Sự việc diễn ra trái ngược dự tính ban đầu bắt buộc dùng tính từ phủ định tiền tố 'un-': 'unexpected'.",
+                    wrong: "A ngược hoàn toàn logic thực tế câu hỏi; C sai loại từ; D sai nghĩa văn cảnh."
+                }
+            },
+            {
+                id: 8,
+                vocab: [
+                    "Ruins (n số nhiều) /ˈruː.ɪnz/: Tàn tích cổ xưa, phế tích",
+                    "Custom (n) /ˈkʌs.təm/: Tập quán, phong tục văn hóa",
+                    "Antiquity (n) /ænˈtɪk.wə.t̬i/: Thời cổ đại xa xưa"
+                ],
+                q: "Historians are studying the ruins to learn more about the customs of Great ___________. (ANTIQUE)",
+                options: [
+                    { text: "antiquated", correct: false },
+                    { text: "antique", correct: false },
+                    { text: "antiquity", correct: true },
+                    { text: "antiques", correct: false }
+                ],
+                explain: {
+                    trans: "Các nhà sử học đang nghiên cứu các tàn tích để tìm hiểu thêm về các phong tục của thời cổ đại vĩ đại.",
+                    opts: [
+                        "A. antiquated (adj): lỗi thời lạc hậu.",
+                        "B. antique (adj/n): cổ xưa / đồ cổ.",
+                        "C. antiquity (n): thời kỳ cổ đại xa xưa lịch sử.",
+                        "D. antiques (n số nhiều): những món cổ vật."
+                    ],
+                    why: "Đứng sau tính từ chỉ tính chất 'Great' và làm tân ngữ chỉ một thời kỳ lịch sử vĩ mô mà các nhà sử học muốn nghiên cứu, ta cần một danh từ trừu tượng chỉ thời đại: 'Antiquity' (Thời cổ đại). Cụm 'Great Antiquity' chỉ thời kỳ cổ đại lừng lẫy.",
+                    wrong: "A và B sai từ loại ngữ pháp; D chỉ các món đồ cổ nhỏ lẻ, không tương xứng làm danh từ ghép đứng sau tính từ chỉ quy mô lớn 'Great'."
+                }
+            },
+            {
+                id: 9,
+                vocab: [
+                    "Theory (n) /ˈθɪr.i/: Học thuyết, lý thuyết khoa học",
+                    "Inapplicable (adj) /ˌɪn.əˈplɪk.ə.bəl/: Không thể áp dụng được, không phù hợp thực tế"
+                ],
+                q: "Unfortunately, your theory is completely ___________ to this specific case. (APPLY)",
+                options: [
+                    { text: "applicable", correct: false },
+                    { text: "inapplicable", correct: true },
+                    { text: "application", correct: false },
+                    { text: "applicant", correct: false }
+                ],
+                explain: {
+                    trans: "Thật không may, lý thuyết của bạn hoàn toàn không thể áp dụng được cho trường hợp cụ thể này.",
+                    opts: [
+                        "A. applicable (adj): có thể áp dụng, thích hợp.",
+                        "B. inapplicable (adj): không thể áp dụng, không phù hợp thực tiễn (inapplicable to sth).",
+                        "C. application (n): sự áp dụng, đơn xin việc.",
+                        "D. applicant (n): ứng viên."
+                    ],
+                    why: "Đứng sau hệ từ liên kết 'is' và trạng từ nhấn mạnh 'completely' cần một tính từ. Trạng từ chỉ sự đáng tiếc lỗi lầm đứng đầu câu 'Unfortunately' (Thật không may) định hướng câu mang ý nghĩa phủ định, kết hợp giới từ 'to' phía sau cấu thành tính từ tiền tố phủ định: 'inapplicable'.",
+                    wrong: "A mang ý nghĩa tích cực áp dụng tốt, mâu thuẫn từ 'Unfortunately'; C và D chia sai từ loại cấu trúc ngữ pháp."
+                }
+            },
+            {
+                id: 10,
+                vocab: [
+                    "Driver (n) /ˈdraɪ.vɚ/: Người lái xe, tài xế",
+                    "Overtake (v) /ˌoʊ.vɚˈteɪk/: Vượt mặt xe khác, chạy bứt phá lên trước",
+                    "Competitive (adj) /kəmˈpet̬.ə.t̬ɪv/: Mang tính ganh đua, hiếu thắng"
+                ],
+                q: "He is an extremely ___________ driver who always tries to overtake every other car on the road. (COMPETE)",
+                options: [
+                    { text: "competition", correct: false },
+                    { text: "competitive", correct: true },
+                    { text: "competitor", correct: false },
+                    { text: "competitively", correct: false }
+                ],
+                explain: {
+                    trans: "Anh ta là một tài xế cực kỳ hiếu thắng, người luôn cố gắng vượt mặt mọi chiếc xe khác trên đường.",
+                    opts: [
+                        "A. competition (n): cuộc thi cạnh tranh.",
+                        "B. competitive (adj): mang tính cạnh tranh, có tính ganh đua hiếu thắng (mô tả tính cách con người).",
+                        "C. competitor (n): đối thủ cạnh tranh.",
+                        "D. competitively (adv): một cách cạnh tranh."
+                    ],
+                    why: "Vị trí đứng trước danh từ chỉ người 'driver' và sau trạng từ mức độ 'extremely' bắt buộc phải điền một tính từ bổ nghĩa cho nét tính cách con người. Tài xế luôn muốn vượt mặt xe khác thể hiện tính máu ăn thua, hiếu thắng, tức tính từ 'competitive'.",
+                    wrong: "A và C là danh từ không đứng vị trí bổ ngữ trước danh từ chính; D là trạng từ."
+                }
+            },
+            {
+                id: 11,
+                vocab: [
+                    "Graduate (n) /ˈɡrædʒ.u.ət/: Sinh viên đã tốt nghiệp ra trường",
+                    "Underemployed (adj) /ˌʌn.dɚ.ɪmˈplɔɪd/: Làm việc dưới năng lực chuyên môn, thiếu việc làm chất lượng",
+                    "Qualification (n) /ˌkwɑː.lə.fəˈkeɪ.ʃən/: Trình độ chuyên môn, bằng cấp học thuật"
+                ],
+                q: "Many young graduates find themselves ___________, working in low-paying jobs that don't match their qualifications. (EMPLOY)",
+                options: [
+                    { text: "unemployed", correct: false },
+                    { text: "underemployed", correct: true },
+                    { text: "employed", correct: false },
+                    { text: "employable", correct: false }
+                ],
+                explain: {
+                    trans: "Nhiều sinh viên mới tốt nghiệp rơi vào tình trạng làm việc dưới năng lực, phải làm những công việc lương thấp không xứng với bằng cấp của họ.",
+                    opts: [
+                        "A. unemployed (adj): thất nghiệp (hoàn toàn không có việc làm).",
+                        "B. underemployed (adj): thiếu việc làm chất lượng, làm công việc thấp kém hơn trình độ năng lực vốn có.",
+                        "C. employed (adj): có việc làm.",
+                        "D. employable (adj): có khả năng được thuê mướn lao động."
+                    ],
+                    why: "Vế sau chỉ rõ thực trạng của họ: 'working in low-paying jobs that don't match their qualifications' (đang phải làm việc ở những nơi lương thấp, không tương xứng khớp với bằng cấp trình độ thực tế). Hiện tượng có việc làm nhưng bị phí hoài năng lực trình độ chuyên môn gọi là tính từ 'underemployed'.",
+                    wrong: "A sai vì họ vẫn đang đi làm kiếm tiền (working) chứ không phải ngồi nhà thất nghiệp hoàn toàn; C và D sai lệch hoàn toàn thực trạng khó khăn này."
+                }
+            },
+            {
+                id: 12,
+                vocab: [
+                    "Paperwork (n) /ˈpeɪ.pɚ.wɝːk/: Công việc sổ sách hồ sơ giấy tờ hành chính",
+                    "Involve (v) /ɪnˈvɑːlv/: Bao gồm, đòi hỏi kéo theo",
+                    "Endless (adj) /ˈend.ləs/: Vô tận, liên miên dài dằng dặc"
+                ],
+                q: "The project seemed to involve an ___________ amount of paperwork. (END)",
+                options: [
+                    { text: "ending", correct: false },
+                    { text: "endless", correct: true },
+                    { text: "ended", correct: false },
+                    { text: "endly", correct: false }
+                ],
+                explain: {
+                    trans: "Dự án dường như đòi hỏi một lượng công việc sổ sách giấy tờ dài dằng dặc vô tận.",
+                    opts: [
+                        "A. ending (n): phần kết thúc.",
+                        "B. endless (adj): vô tận, liên miên dường như không có điểm dừng.",
+                        "C. ended (v-ed): đã kết thúc.",
+                        "D. endly (adv): từ không tồn tại."
+                    ],
+                    why: "Đứng trước danh từ chỉ khối lượng 'amount' và sau mạo từ chỉ định 'an' bắt buộc phải điền một tính từ bổ nghĩa tính chất. Cụm từ quen thuộc mô tả đống giấy tờ lê thê dài dằng dặc là 'an endless amount of paperwork'.",
+                    wrong: "Các dạng hình thái từ loại ở A, C, D không có chức năng hoặc ngữ nghĩa phù hợp làm tính từ mô tả khối lượng sự vật trừu tượng này."
+                }
+            },
+            {
+                id: 13,
+                vocab: [
+                    "Truth (n) /truːθ/: Sự thật, chân lý",
+                    "Hide (v) /haɪd/: Che giấu, ẩn giấu thông tin",
+                    "Eventually (adv) /ɪˈven.tʃu.ə.li/: Kết cục, cuối cùng thì (sau một chuỗi diễn tiến)"
+                ],
+                q: "___________, the truth will come out, no matter how hard you try to hide it. (EVENT)",
+                options: [
+                    { text: "Eventful", correct: false },
+                    { text: "Eventually", correct: true },
+                    { text: "Eventuality", correct: false },
+                    { text: "Event", correct: false }
+                ],
+                explain: {
+                    trans: "Cuối cùng thì sự thật cũng sẽ phơi bày ra ánh sáng, bất kể bạn có cố gắng che giấu nó thế nào đi chăng nữa.",
+                    opts: [
+                        "A. Eventful (adj): có nhiều biến cố sôi động.",
+                        "B. Eventually (adv): cuối cùng thì, kết cục là (đứng đầu câu làm trạng từ bổ nghĩa cho cả mệnh đề hệ quả sau đó).",
+                        "C. Eventuality (n): tình huống có thể xảy ra, sự việc bất ngờ.",
+                        "D. Event (n): sự kiện."
+                    ],
+                    why: "Vị trí đứng ở đầu câu, ngăn cách với mệnh đề chính bằng dấu phẩy (*,... the truth will come out*) bắt buộc phải chọn một trạng từ liên kết chỉ hệ quả tất yếu theo thời gian: 'Eventually' (Cuối cùng thì).",
+                    wrong: "Các phương án A (tính từ), C và D (danh từ) đều vi phạm nghiêm trọng quy tắc cú pháp ngữ cơ bản của từ loại đứng đầu câu bổ nghĩa mệnh đề."
+                }
+            },
+            {
+                id: 14,
+                vocab: [
+                    "Eagerly (adv) /ˈiː.ɡɚ.li/: Một cách hăm hở, háo hức chờ đợi",
+                    "Arrival (n) /əˈraɪ.vəl/: Sự đến nơi, sự chào đời đứa trẻ",
+                    "Expectant (adj) /ɪkˈspek.tənt/: Mang thai, đang mong chờ đứa con chào đời"
+                ],
+                q: "The ___________ mother was eagerly waiting for the arrival of her first child. (EXPECT)",
+                options: [
+                    { text: "expected", correct: false },
+                    { text: "expectant", correct: true },
+                    { text: "expectation", correct: false },
+                    { text: "unexpected", correct: false }
+                ],
+                explain: {
+                    trans: "Người mẹ đang mang thai đang háo hức chờ đợi sự chào đời của đứa con đầu lòng của mình.",
+                    opts: [
+                        "A. expected (adj): đã được dự tính trước.",
+                        "B. expectant (adj): đang mong chờ, đặc biệt thuật ngữ chuyên ngành 'expectant mother' nghĩa là người mẹ đang mang thai, chuẩn bị sinh con.",
+                        "C. expectation (n): sự kỳ vọng.",
+                        "D. unexpected (adj): bất ngờ đột ngột."
+                    ],
+                    why: "Đứng trước danh từ chỉ người 'mother' cần một tính từ bổ nghĩa. Sự kết hợp từ loại thuật ngữ cố định trong tiếng Anh để gọi tên những người phụ nữ đang trong thai kỳ chuẩn bị sinh đứa con đầu lòng (*arrival of her first child*) là cụm: 'expectant mother'.",
+                    wrong: "C sai loại từ; A và D không đi đôi cấu thành cụm từ mang ý nghĩa sinh học thiêng liêng này của người mẹ."
+                }
+            },
+            {
+                id: 15,
+                vocab: [
+                    "Visa (n) /ˈviː.zə/: Thị thực xuất nhập cảnh",
+                    "Reject (v) /rɪˈdʒekt/: Bác bỏ, từ chối hồ sơ",
+                    "Reapply (v) /ˌriː.əˈplaɪ/: Nộp đơn lại lần nữa, ứng tuyển lại"
+                ],
+                q: "He had to ___________ for his visa after the first application was rejected due to a minor error. (APPLY)",
+                options: [
+                    { text: "reapply", correct: true },
+                    { text: "application", correct: false },
+                    { text: "applicable", correct: false },
+                    { text: "applicant", correct: false }
+                ],
+                explain: {
+                    trans: "Anh ấy đã phải nộp đơn lại để xin thị thực sau khi hồ sơ đầu tiên bị từ chối do một lỗi nhỏ.",
+                    opts: [
+                        "A. reapply (v): nộp đơn lại, ứng tuyển lại lần hai (có tiền tố re- chỉ sự lặp lại).",
+                        "B. application (n): lá đơn, hồ sơ.",
+                        "C. applicable (adj): có thể áp dụng.",
+                        "D. applicant (n): ứng viên."
+                    ],
+                    why: "Đứng sau cấu trúc động từ khuyết thiếu ép buộc 'had to' bắt buộc phải chọn một động từ nguyên mẫu không 'to'. Ngữ cảnh chỉ ra lá đơn đầu tiên đã bị từ chối (*first application was rejected*), do đó anh ta buộc phải tiến hành nộp đơn lại lần nữa, tương ứng động từ mang tiền tố lặp lại 'reapply'.",
+                    wrong: "Các phương án B, D (danh từ) và C (tính từ) vi phạm hoàn toàn quy tắc từ loại đứng sau trợ động từ khuyết thiếu 'had to'."
+                }
+            },
+            {
+                id: 16,
+                vocab: [
+                    "Rival (n) /ˈraɪ.vəl/: Đối thủ cạnh tranh trực diện",
+                    "Competitor (n) /kəmˈpet̬.ə.t̬ɪr/: Đối thủ, người cùng tham gia cuộc đua cạnh tranh",
+                    "Far behind (adv): Bỏ lại khoảng cách rất xa phía sau"
+                ],
+                q: "She blew her rivals away, leaving her closest ___________ far behind in the race. (COMPETE)",
+                options: [
+                    { text: "competition", correct: false },
+                    { text: "competitor", correct: true },
+                    { text: "competitiveness", correct: false },
+                    { text: "competitive", correct: false }
+                ],
+                explain: {
+                    trans: "Cô ấy đã thổi bay các đối thủ của mình, bỏ xa đối thủ cạnh tranh gần nhất ở phía sau trong cuộc đua.",
+                    opts: [
+                        "A. competition (n): cuộc thi đấu.",
+                        "B. competitor (n): đối thủ cạnh tranh, người cùng thi đấu điền kinh/kinh doanh.",
+                        "C. competitiveness (n): sức cạnh tranh năng lực.",
+                        "D. competitive (adj): mang tính ganh đua."
+                    ],
+                    why: "Đứng sau tính từ sở hữu 'her' và tính từ bổ nghĩa mức độ gần gũi 'closest' cần điền một danh từ chỉ người. Trong đường đua tốc độ (*in the race*), người chạy đua cạnh tranh sát nút với mình được gọi danh từ là 'competitor'.",
+                    wrong: "A và C là danh từ trừu tượng chỉ khái niệm, không thể bị 'bỏ lại phía sau' về mặt khoảng cách địa lý như con người; D sai loại từ."
+                }
+            },
+            {
+                id: 17,
+                vocab: [
+                    "Training (n) /ˈtreɪ.nɪŋ/: Hoạt động đào tạo, huấn luyện chuyên môn",
+                    "Unemployable (adj) /ˌʌn.ɪmˈplɔɪ.ə.bəl/: Không có khả năng được thuê mướn lao động do thiếu kỹ năng",
+                    "Risk (v): Đối mặt với rủi ro nguy hiểm"
+                ],
+                q: "Without proper training, some individuals risk becoming permanently ___________ in a changing job market. (EMPLOY)",
+                options: [
+                    { text: "unemployed", correct: false },
+                    { text: "unemployable", correct: true },
+                    { text: "employee", correct: false },
+                    { text: "employer", correct: false }
+                ],
+                explain: {
+                    trans: "Nếu không được đào tạo bài bản, một số cá nhân có nguy cơ bị mất khả năng lao động vĩnh viễn trong một thị trường việc làm luôn thay đổi.",
+                    opts: [
+                        "A. unemployed (adj): đang thất nghiệp lâm thời.",
+                        "B. unemployable (adj): không có khả năng được ai thuê mướn làm việc (vì thiếu hoàn toàn kỹ năng cần thiết đáp ứng thời đại).",
+                        "C. employee (n): người công nhân làm thuê.",
+                        "D. employer (n): ông chủ."
+                    ],
+                    why: "Đứng sau động từ trạng thái biến đổi 'becoming' và trạng từ mức độ vĩnh viễn 'permanently' cần một tính từ. Lý do cốt lõi 'Without proper training' (Không có đào tạo bài bản) khiến một người không sở hữu bất kỳ kỹ năng nào để xã hội có thể thuê mướn, thuộc định nghĩa của tính từ mang đuôi khả năng phủ định: 'unemployable'.",
+                    wrong: "A chỉ việc thất nghiệp tạm thời thời điểm (vẫn có khả năng đi làm nếu tìm được chỗ trống), còn ở đây nhấn mạnh hệ quả mất hẳn năng lực được thuê do thiếu hụt tri thức đào tạo."
+                }
+            },
+            {
+                id: 18,
+                vocab: [
+                    "Desert (n) /ˈdez.ɚt/: Hoang mạc, sa mạc cát",
+                    "Oasis (n) /oʊˈeɪ.sɪs/: Ốc đảo có nguồn nước giữa sa mạc",
+                    "Endlessly (adv) /ˈend.ləs.li/: Một cách vô tận, đi hoài không thấy điểm dừng"
+                ],
+                q: "They walked ___________ through the desert, wondering if they would ever find an oasis. (END)",
+                options: [
+                    { text: "endless", correct: false },
+                    { text: "endlessly", correct: true },
+                    { text: "endingly", correct: false },
+                    { text: "ended", correct: false }
+                ],
+                explain: {
+                    trans: "Họ đã bước đi một cách vô tận xuyên qua sa mạc, tự hỏi liệu bản thân có bao giờ tìm thấy một ốc đảo hay không.",
+                    opts: [
+                        "A. endless (adj): vô tận (tính từ).",
+                        "B. endlessly (adv): một cách vô tận, liên miên hoài không thấy điểm dừng (trạng từ).",
+                        "C. endingly (adv): từ không có thực.",
+                        "D. ended (v-ed): đã kết thúc."
+                    ],
+                    why: "Vị trí vị ngữ đứng sau bổ nghĩa trực tiếp cho động từ hành động di chuyển 'walked' bắt buộc phải chọn một trạng từ (adv). Gốc từ END có trạng từ phái sinh mang nghĩa vô tận là 'endlessly'.",
+                    wrong: "A sai từ loại vì tính từ không đứng sau bổ nghĩa trực tiếp cho động từ hành động thường như 'walked'; C và D sai quy tắc cú pháp cấu trúc từ."
+                }
+            },
+            {
+                id: 19,
+                vocab: [
+                    "Committee (n): Ủy ban, ban điều hành dự án",
+                    "Launch (v) /lɑːntʃ/: Khai trương, ra mắt mở màn chiến dịch",
+                    "Eventuality (n) /ɪˌven.tʃuˈæl.ə.t̬i/: Tình huống có thể xảy ra, sự việc bất ngờ có thể phát sinh"
+                ],
+                q: "We must prepare ourselves for every ___________ before launching the new project. (EVENT)",
+                options: [
+                    { text: "event", correct: false },
+                    { text: "eventuality", correct: true },
+                    { text: "eventful", correct: false },
+                    { text: "eventually", correct: false }
+                ],
+                explain: {
+                    trans: "Chúng ta phải chuẩn bị sẵn sàng bản thân cho mọi tình huống có thể phát sinh trước khi khởi động dự án mới.",
+                    opts: [
+                        "A. event (n): sự kiện diễn ra.",
+                        "B. eventuality (n): tình huống có khả năng xảy ra, sự cố bất ngờ có thể phát sinh ngoài dự kiến (thường dùng trong công tác quản trị rủi ro phòng ngừa).",
+                        "C. eventful (adj): sôi động sôi nổi.",
+                        "D. eventually (adv): cuối cùng thì."
+                    ],
+                    why: "Đứng sau định lượng từ chỉ tính toàn bộ bao quát 'every' cần một danh từ số ít đếm được. Ngữ cảnh quản trị rủi ro trước khi tung ra dự án mới (*before launching*) yêu cầu ban điều hành phải dự phòng trước 'mọi tình huống, sự cố ngoài ý muốn có khả năng phát sinh', thuật ngữ học thuật chuẩn xác là danh từ 'eventuality'.",
+                    wrong: "A chỉ sự kiện lễ hội thông thường không mang tính chất sự cố dự phòng rủi ro; C và D chia sai phạm quy tắc từ loại sau từ chỉ định 'every'."
+                }
+            },
+            {
+                id: 20,
+                vocab: [
+                    "Life expectancy (n phrase): Tuổi thọ trung bình dự tính của con người",
+                    "Medical advancement (n phrase): Sự tiến bộ vượt bậc về y khoa y tế",
+                    "Significantly (adv): Một cách đáng kể, rõ rệt"
+                ],
+                q: "Life ___________ has increased significantly over the past century thanks to medical advancements. (EXPECT)",
+                options: [
+                    { text: "expectation", correct: false },
+                    { text: "expectancy", correct: true },
+                    { text: "expectant", correct: false },
+                    { text: "expected", correct: false }
+                ],
+                explain: {
+                    trans: "Tuổi thọ trung bình của con người đã tăng lên đáng kể trong thế kỷ qua nhờ vào những tiến bộ y khoa.",
+                    opts: [
+                        "A. expectation (n): sự kỳ vọng, mong đợi tâm lý con người.",
+                        "B. expectancy (n): tuổi thọ dự tính, chu kỳ sống dự kiến (digital/life expectancy).",
+                        "C. expectant (adj): đang mong chờ.",
+                        "D. expected (adj): đã được tính toán trước."
+                    ],
+                    why: "Vị trí đứng sau danh từ 'Life' tạo thành một cụm danh từ ghép đóng vai trò chủ từ chính của câu chỉ số liệu tuổi thọ trung bình của nhân loại theo khoa học thống kê sinh học, thuật ngữ cố định bất biến là: 'Life expectancy'.",
+                    wrong: "Cụm 'Life expectation' chỉ mang ý nghĩa sự kỳ vọng của một ai đó đối với cuộc đời của họ (tâm lý học), hoàn toàn lạc lõng ngữ nghĩa thống kê sức khỏe y tế vĩ mô của câu hỏi."
+                }
+            }
+        ];
+
+        function shuffleOptionsArray(array) {
+            let current = [...array];
+            for (let i = current.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [current[i], current[j]] = [current[j], current[i]];
+            }
+            return current;
+        }
+
+        let answeredCount = 0;
+        let totalScore = 0;
+        let isSelectedState = new Array(questionsData.length).fill(false);
+
+        function buildQuizInterface() {
+            const area = document.getElementById('quiz-area-container');
+            area.innerHTML = "";
+
+            questionsData.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'quiz-card';
+                card.id = `q-card-${index}`;
+
+                let shuffledPool = shuffleOptionsArray(item.options);
+
+                let optionsMarkup = shuffledPool.map(opt => `
+                    <button class="option-button" onclick="verifyChoice(${index}, ${opt.correct}, this)">
+                        ${opt.text}
+                    </button>
+                `).join('');
+
+                let vocabMarkup = item.vocab.map(v => `<div>🔹 ${v}</div>`).join('');
+
+                card.innerHTML = `
+                    <div class="question-number">Câu hỏi số ${item.id}</div>
+                    
+                    <div class="vocabulary-box">
+                        <div class="vocabulary-title">📚 Kho từ vựng cứu cánh nền lướt (Mục tiêu 5 điểm):</div>
+                        <div class="vocabulary-list">${vocabMarkup}</div>
+                    </div>
+
+                    <div class="question-text">${item.q}</div>
+                    <div class="options-container">${optionsMarkup}</div>
+                    
+                    <div class="explanation-container" id="exp-${index}">
+                        <div class="exp-title">💡 PHÂN TÍCH SIÊU CHI TIẾT TỪ MS NGOC HAI FTU:</div>
+                        <div class="exp-step"><strong>Bước 1 (Dịch câu hỏi):</strong> "${item.explain.trans}"</div>
+                        <div class="exp-step"><strong>Bước 2 (Giải nghĩa các lựa chọn):</strong><br>${item.explain.opts.join('<br>')}</div>
+                        <div class="exp-step"><strong>Bước 3 (Vì sao chọn đáp án này?):</strong> ${item.explain.why}</div>
+                        <div class="exp-step"><strong>Bước 4 (Vì sao các câu còn lại SAI?):</strong> ${item.explain.wrong}</div>
+                    </div>
+                `;
+                area.appendChild(card);
+            });
+        }
+
+        window.verifyChoice = function(qIdx, isCorrect, btnElement) {
+            if (isSelectedState[qIdx]) return;
+            isSelectedState[qIdx] = true;
+            answeredCount++;
+
+            const card = document.getElementById(`q-card-${qIdx}`);
+            const explanationPanel = document.getElementById(`exp-${qIdx}`);
+            const siblingButtons = card.querySelectorAll('.option-button');
+
+            siblingButtons.forEach(btn => btn.classList.add('disabled'));
+            explanationPanel.style.display = "block";
+
+            let correctText = questionsData[qIdx].options.find(o => o.correct).text;
+
+            if (isCorrect) {
+                btnElement.classList.add('correct');
+                totalScore++;
+                playSound('correct');
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#8854C0', '#FDCB6E', '#00C9A7', '#FF7675']
+                });
+            } else {
+                btnElement.classList.add('wrong');
+                card.classList.add('shake-animation');
+                playSound('wrong');
+
+                siblingButtons.forEach(btn => {
+                    if (btn.innerText.trim() === correctText.trim()) {
+                        btn.classList.add('correct');
+                    }
+                });
+
+                setTimeout(() => {
+                    card.classList.remove('shake-animation');
+                }, 400);
+            }
+        }
+
+        window.submitExam = function() {
+            if (answeredCount < questionsData.length) {
+                if (!confirm("Các em ơi, học sinh chưa hoàn thành hết tất cả 20 câu hỏi trắc nghiệm đâu nè. Vẫn muốn nộp bài ngay không?")) return;
+            }
+
+            const modalOverlay = document.getElementById('result-popup');
+            const scoreText = document.getElementById('popup-score-text');
+            const commentText = document.getElementById('popup-comment-text');
+
+            scoreText.innerText = `${totalScore}/${questionsData.length}`;
+            modalOverlay.style.display = "flex";
+
+            const percent = (totalScore / questionsData.length) * 100;
+            if (percent === 100) {
+                commentText.innerText = "Tuyệt đối xuất sắc! Em quả thực là thiên tài biến đổi từ loại Word Formation của lớp Ms Ngọc Hải FTU! 👑🥇✨";
+            } else if (percent >= 80) {
+                commentText = "Làm bài rất giỏi! Thao tác nhận diện hậu tố và tiền tố phái sinh của em cực kỳ vững chắc rồi đấy! 🌟🎉";
+            } else if (percent >= 50) {
+                commentText = "Khá tốt nè! Em hãy đọc thật kỹ lại phần nội dung giải thích 4 bước cô viết để khắc phục các lỗi sai nhé! 💪📚";
+            } else {
+                commentText = "Đừng nản lòng em nhé! Mảng Word Formation nâng cao luôn đòi hỏi sự trau dồi bền bỉ. Học kỹ kho từ vựng cứu cánh phía trên và làm lại nha! Cô luôn tin em! 💖⭐";
+            }
+        }
+
+        window.closePopup = function() {
+            document.getElementById('result-popup').style.display = "none";
+        }
+
+        // Khởi chạy trực tiếp ứng dụng tương tác mượt mà
+        buildQuizInterface();
+    </script>
+</body>
+</html>
